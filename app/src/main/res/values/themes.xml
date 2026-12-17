@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.MagicRemote" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FFF2F3F5</item>
+        <item name="android:navigationBarColor">#FFF2F3F5</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#FFF2F3F5</item>
+    </style>
+</resources>

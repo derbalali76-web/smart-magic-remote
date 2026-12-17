@@ -1,0 +1,84 @@
+name: Android APK
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        id: debug
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew assembleDebug --stacktrace --no-daemon 2>&1 | tee build.log
+
+      - name: Build signed release APK (only if signing secrets exist)
+        if: success()
+        env:
+          KS_B64: ${{ secrets.SMR_KEYSTORE_BASE64 }}
+          SMR_KEYSTORE_PASSWORD: ${{ secrets.SMR_KEYSTORE_PASSWORD }}
+          SMR_KEY_ALIAS: ${{ secrets.SMR_KEY_ALIAS }}
+          SMR_KEY_PASSWORD: ${{ secrets.SMR_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KS_B64" ]; then echo "No signing secrets — skipping release build."; exit 0; fi
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          export SMR_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          ./gradlew assembleRelease --no-daemon
+          rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Upload APKs (artifact)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartMagicRemote-apk
+          path: app/build/outputs/apk/**/*.apk
+
+      - name: Publish debug APK to "debug-latest" release
+        if: success() && github.event_name != 'pull_request'
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk SmartMagicRemote-debug.apk
+          gh release delete debug-latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create debug-latest SmartMagicRemote-debug.apk --prerelease \
+            --title "Debug APK (latest main)" \
+            --notes "Automatic debug build of ${GITHUB_SHA::7}. Install on the PHONE only."
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Report build status to ci-status branch
+        if: always() && github.event_name != 'pull_request'
+        env:
+          TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.debug.outcome }}
+        run: |
+          mkdir -p /tmp/ci && cd /tmp/ci
+          echo "$RESULT ${GITHUB_SHA}" > STATUS
+          if [ -f "$GITHUB_WORKSPACE/build.log" ]; then
+            grep -nE "^e: |^w: .*deprecated|error:|What went wrong|FAILURE|Could not" -A4 "$GITHUB_WORKSPACE/build.log" | head -400 > ERRORS.txt || true
+            tail -n 250 "$GITHUB_WORKSPACE/build.log" > TAIL.txt
+          fi
+          git init -q && git checkout -q -b ci-status
+          git config user.name "ci-bot" && git config user.email "ci-bot@users.noreply.github.com"
+          git add . && git commit -qm "CI $RESULT ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-status
