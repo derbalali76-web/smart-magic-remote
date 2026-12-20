@@ -1,0 +1,6 @@
+112:w: file:///home/runner/work/smart-magic-remote/smart-magic-remote/app/src/main/java/com/derbal/magicremote/ui/remote/RemoteScreen.kt:145:32 'val Icons.Filled.KeyboardArrowLeft: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.KeyboardArrowLeft.
+113:w: file:///home/runner/work/smart-magic-remote/smart-magic-remote/app/src/main/java/com/derbal/magicremote/ui/remote/RemoteScreen.kt:146:32 'val Icons.Filled.KeyboardArrowRight: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.KeyboardArrowRight.
+114-
+115-> Task :hid:extractDebugAnnotations
+116-> Task :app:compileDebugJavaWithJavac NO-SOURCE
+117-> Task :app:dexBuilderDebug

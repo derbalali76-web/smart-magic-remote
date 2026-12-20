@@ -1,0 +1,157 @@
+Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+w: file:///home/runner/work/smart-magic-remote/smart-magic-remote/app/build.gradle.kts:9:63: Unnecessary non-null assertion (!!) on a non-null receiver of type String
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :hid:preBuild UP-TO-DATE
+> Task :hid:preDebugBuild UP-TO-DATE
+> Task :motion:preBuild UP-TO-DATE
+> Task :motion:preDebugBuild UP-TO-DATE
+> Task :motion:writeDebugAarMetadata
+> Task :app:generateDebugResValues
+> Task :hid:writeDebugAarMetadata
+> Task :hid:generateDebugResValues
+> Task :hid:generateDebugResources
+> Task :app:checkDebugAarMetadata
+> Task :hid:packageDebugResources
+> Task :motion:generateDebugResValues
+> Task :motion:generateDebugResources
+> Task :motion:packageDebugResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :hid:extractDeepLinksDebug
+> Task :motion:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :hid:processDebugManifest
+> Task :motion:processDebugManifest
+> Task :hid:compileDebugLibraryResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :motion:compileDebugLibraryResources
+> Task :hid:parseDebugLocalResources
+> Task :app:processDebugManifestForPackage
+> Task :hid:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :motion:parseDebugLocalResources
+> Task :motion:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :hid:generateDebugRFile
+> Task :hid:javaPreCompileDebug
+> Task :motion:javaPreCompileDebug
+> Task :motion:generateDebugRFile
+> Task :app:javaPreCompileDebug
+> Task :app:processDebugResources
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :hid:mergeDebugShaders
+> Task :hid:compileDebugShaders NO-SOURCE
+> Task :hid:generateDebugAssets UP-TO-DATE
+> Task :hid:packageDebugAssets
+> Task :motion:mergeDebugShaders
+> Task :motion:compileDebugShaders NO-SOURCE
+> Task :motion:generateDebugAssets UP-TO-DATE
+> Task :motion:packageDebugAssets
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugJniLibFolders
+> Task :hid:mergeDebugJniLibFolders
+> Task :hid:mergeDebugNativeLibs NO-SOURCE
+> Task :hid:copyDebugJniLibsProjectOnly
+> Task :app:checkDebugDuplicateClasses
+> Task :motion:mergeDebugJniLibFolders
+> Task :motion:compileDebugKotlin
+> Task :hid:compileDebugKotlin
+> Task :app:mergeExtDexDebug
+> Task :hid:compileDebugJavaWithJavac NO-SOURCE
+> Task :motion:compileDebugJavaWithJavac NO-SOURCE
+> Task :hid:bundleLibRuntimeToJarDebug
+> Task :motion:bundleLibCompileToJarDebug
+> Task :hid:bundleLibCompileToJarDebug
+> Task :motion:bundleLibRuntimeToJarDebug
+> Task :hid:processDebugJavaRes
+> Task :motion:processDebugJavaRes
+> Task :hid:bundleLibRuntimeToDirDebug
+> Task :motion:bundleLibRuntimeToDirDebug
+> Task :motion:mergeDebugNativeLibs NO-SOURCE
+> Task :motion:copyDebugJniLibsProjectOnly
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeLibDexDebug
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so.
+
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :hid:stripDebugDebugSymbols NO-SOURCE
+> Task :hid:copyDebugJniLibsProjectAndLocalJars
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/smart-magic-remote/smart-magic-remote/app/src/main/java/com/derbal/magicremote/ui/remote/RemoteScreen.kt:145:32 'val Icons.Filled.KeyboardArrowLeft: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.KeyboardArrowLeft.
+w: file:///home/runner/work/smart-magic-remote/smart-magic-remote/app/src/main/java/com/derbal/magicremote/ui/remote/RemoteScreen.kt:146:32 'val Icons.Filled.KeyboardArrowRight: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.KeyboardArrowRight.
+
+> Task :hid:extractDebugAnnotations
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :hid:extractDeepLinksForAarDebug
+> Task :hid:mergeDebugGeneratedProguardFiles
+> Task :hid:mergeDebugConsumerProguardFiles
+> Task :hid:prepareDebugArtProfile
+> Task :hid:prepareLintJarForPublish
+> Task :app:mergeProjectDexDebug
+> Task :motion:stripDebugDebugSymbols NO-SOURCE
+> Task :motion:copyDebugJniLibsProjectAndLocalJars
+> Task :hid:mergeDebugJavaResource
+> Task :motion:extractDebugAnnotations
+> Task :hid:syncDebugLibJars
+> Task :hid:bundleDebugAar
+> Task :hid:assembleDebug
+> Task :motion:extractDeepLinksForAarDebug
+> Task :motion:mergeDebugGeneratedProguardFiles
+> Task :motion:mergeDebugConsumerProguardFiles
+> Task :motion:prepareDebugArtProfile
+> Task :motion:prepareLintJarForPublish
+> Task :motion:mergeDebugJavaResource
+> Task :motion:syncDebugLibJars
+> Task :motion:bundleDebugAar
+> Task :motion:assembleDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/debug-1797765111659.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/smart-magic-remote/smart-magic-remote/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 51s
+93 actionable tasks: 93 executed
